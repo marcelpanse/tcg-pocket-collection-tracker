@@ -16,7 +16,7 @@ import { getFilteredCards } from '@/lib/filters'
 import { pullRate } from '@/lib/stats'
 import { GradientCard } from '@/pages/overview/components/GradientCard.tsx'
 import { useCollection } from '@/services/collection/useCollection'
-import type { Card, CollectionRow, Rarity } from '@/types'
+import type { Card, CollectionRow, Expansion, Rarity } from '@/types'
 
 function getUniqueCount(cards: Card[]) {
   return new Set(cards.map((c) => c.internal_id)).size
@@ -66,7 +66,7 @@ function Overview() {
   const wantedCards = ownedCards && getFilteredCards({ ...filters, maxNumber: filters.number - 1 }, ownedCards)
 
   const getHighestProbabilityPack = () => {
-    let newHighestProbabilityPack: { packName: string; percentage: number; fill: string } | undefined
+    let newHighestProbabilityPack: { packName: string; percentage: number; fill: string; expansion: Expansion } | undefined
     // 1-card special packs (SP1) open weekly from their own hourglasses, not regular stamina, so they never compete for
     // "best pack to open" (their near-100% new-card chance would always win). They still show in the table below.
     const filteredExpansions = expansions.filter((expansion) => expansion.openable && expansion.packStructure?.cardsPerPack !== 1)
@@ -77,6 +77,7 @@ function Overview() {
           packName: pack.name,
           percentage: pullRate(wantedCards, expansion, pack, filters.deckbuildingMode),
           fill: pack.color,
+          expansion,
         }))
       const highestProbabilityPackCandidate = pullRates.sort((a, b) => b.percentage - a.percentage)[0]
       if (highestProbabilityPackCandidate.percentage > (newHighestProbabilityPack?.percentage ?? -1)) {
@@ -137,6 +138,15 @@ function Overview() {
           </div>
           <GradientCard
             title={highestProbabilityPack?.packName ?? ''}
+            subtitle={highestProbabilityPack ? t(highestProbabilityPack.expansion.name, { ns: 'common/sets' }) : undefined}
+            onClick={
+              highestProbabilityPack
+                ? () => {
+                    const { expansion, packName } = highestProbabilityPack
+                    navigate(expansion.packs.length > 1 ? `/collection?expansion=${expansion.id}&pack=${packName}` : `/collection?expansion=${expansion.id}`)
+                  }
+                : undefined
+            }
             percentage={highestProbabilityPack?.percentage ?? 0}
             className="col-span-8 md:col-span-4 col-start-1 md:col-start-3"
             backgroundColor={highestProbabilityPack?.fill}
