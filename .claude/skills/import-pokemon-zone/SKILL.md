@@ -1,6 +1,6 @@
 ---
 name: import-pokemon-zone
-description: Download the Pokémon Zone game-data and card-data JSON through a real browser (to get past Cloudflare) and run `pnpm import-pokemon-zone`. Use when asked to import/refresh/update card data from Pokémon Zone.
+description: Download the Pokémon Zone game-data and card-data JSON through a real browser (to get past Cloudflare) and run `pnpm import-pokemon-zone`. Use when asked to import/refresh/update card data, add new cards to existing sets (e.g. new promos), or fix card data. For a whole new expansion use the add-set skill, which uses this one.
 ---
 
 # Import Pokémon Zone data
@@ -45,11 +45,16 @@ Both files are gitignored. Use absolute paths (repo root = current working direc
 
 6. **Close the tab** with `close_page`.
 
-7. **Run the import** (takes a while — it also downloads pack/card images and regenerates hashes):
+7. **Run the import** (takes a while — it also downloads card images and set logos and regenerates hashes):
    ```bash
    pnpm run import-pokemon-zone
    ```
    Use a generous timeout (or run in background).
 
-8. **Report**: summarize the script's output and `git status --short` / `git diff --stat` so the user
-   can see what changed in `frontend/assets/cards.json`, images, hashes and SQL. Do not commit unless asked.
+   If it logs `Skipped expansions missing from CardsDB`, Pokémon Zone has a set we don't: use the add-set skill.
+
+8. **Verify**: `pnpm verify-cards main` (no existing card disappeared or changed `internal_id`) and `pnpm build`.
+
+9. **Report**: summarize the script's output and `git status --short` / `git diff --stat` so the user
+   can see what changed in `frontend/assets/cards.json`, images, hashes and SQL. Remind them to apply
+   `scripts/sql/output/bulk-insert.sql` in the Supabase SQL editor after merging. Do not commit unless asked.

@@ -48,13 +48,17 @@ We encourage contributors to incrementally improve the project by making small c
 
 ### Adding a new set
 
-When adding a new set, the easiest way to do this is to use the "/add-set" skill you can run with Claude code (or OpenCode). It will prompt you for the variables it needs like the set name, ID, pack names, etc and then updates the code accordingly. 
+When adding a new set, the easiest way to do this is to use the "/add-set" skill you can run with Claude code (or OpenCode). It reads the set details (name, ID, packs, rarities…) from the Pokémon Zone game data, updates the code accordingly and imports the cards. 
 
 When adding a new set manually follow the steps outlined in this file: https://github.com/marcelpanse/tcg-pocket-collection-tracker/blob/main/.claude/skills/add-set/SKILL.md
 
 ### Adding cards to existing set
 
-Modifying existing sets is as easy as executing `pnpm run scraper`.
+Card data comes from [Pokémon Zone](https://www.pokemon-zone.com)'s game data. Its API is behind Cloudflare, so download these two files from a browser into the repository root first:
+- https://www.pokemon-zone.com/api/game/game-data/ → `pz-game-data.json`
+- https://www.pokemon-zone.com/api/game/card-data/ → `pz-card-data.json`
+
+Then run `pnpm import-pokemon-zone`. Existing cards always keep their `internal_id`; `pnpm verify-cards main` checks that. With Claude Code, the "/import-pokemon-zone" skill does all of this.
 
 ## Contributors
 

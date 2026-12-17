@@ -3,7 +3,7 @@
 -- The column is NOT NULL, but cards_list is already populated and there is no sensible default, so
 -- the constraint can only go on after the rows have a value. Apply in this order:
 --   1. this file, up to and including the ADD COLUMN
---   2. scripts/sql/output/bulk-insert.sql (regenerate with `pnpm scraper` first) -- TRUNCATEs and
+--   2. scripts/sql/output/bulk-insert.sql (regenerate with `pnpm import-pokemon-zone` first) -- TRUNCATEs and
 --      refills cards_list, populating deckbuilding_id
 --   3. the SET NOT NULL at the bottom of this file
 ALTER TABLE public.cards_list

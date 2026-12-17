@@ -8,7 +8,8 @@
 //
 // internal_id is what users' collections are stored by, so existing ids are always kept.
 // New ids are only computed for cards that are not in cards.json yet.
-// Missing en-US images are downloaded from Pokémon Zone, existing ones are never replaced.
+// Missing en-US card images and set logos are downloaded from Pokémon Zone, existing ones are never replaced.
+// Cards that are in no booster pack (mission rewards) are written to mission-only-cards.json, for the pack odds.
 
 import fs from 'node:fs'
 import path from 'node:path'
@@ -20,6 +21,11 @@ import { encode } from './encoder'
 
 const [gameDataPath = 'pz-game-data.json', cardDataPath = 'pz-card-data.json'] = process.argv.slice(2)
 const cardsPath = 'frontend/assets/cards.json'
+const missionOnlyPath = 'frontend/assets/mission-only-cards.json'
+const logosDir = 'frontend/public/images/sets/en-US/'
+// Same size as the existing logos
+const logoWidth = 64
+const logoHeight = 30
 const imagesDir = 'frontend/public/images/en-US/'
 const imagesPath = '/images/en-US/'
 // Same size as the existing images
@@ -69,7 +75,7 @@ interface PzCard {
 
 interface PzGameData {
   packs: { packId: string; name: string }[]
-  expansions: { expansionId: string; packIds: string[] }[]
+  expansions: { expansionId: string; packIds: string[]; logoAssetUrl: string }[]
 }
 
 const rarityMapping: Record<string, Rarity> = {
@@ -84,6 +90,8 @@ const rarityMapping: Record<string, Rarity> = {
   S: '✵',
   SSR: '✵✵',
   UR: 'Crown Rare',
+  // No rarity symbol, like the SP1 Mews
+  AN: 'P',
 }
 
 const symbolMapping: Record<string, string> = {
@@ -164,10 +172,21 @@ const existingIds = new Map(existingCards.map((c) => [c.card_id, c.internal_id])
 const pzPackNames = new Map(gameData.packs.map((p) => [p.packId, p.name]))
 const packIdsByExpansion = new Map(gameData.expansions.map((e) => [expansionFromPz(e.expansionId), e.packIds]))
 
+// Cards without a rarity symbol (the SP1 Mews) have negative collection numbers in the game: -1, -2, -3…
+// They are numbered after the last regular card of the expansion, so SP1--1 is SP1-28.
+const lastCollectionNumber = new Map<string, number>()
+for (const card of pzById.values()) {
+  for (const { expansionId, collectionNumber } of card.expansionCollectionNumbers) {
+    lastCollectionNumber.set(expansionId, Math.max(lastCollectionNumber.get(expansionId) ?? 0, collectionNumber))
+  }
+}
+const collectionNumberOf = (expansionId: string, collectionNumber: number) =>
+  collectionNumber < 0 ? (lastCollectionNumber.get(expansionId) ?? 0) - collectionNumber : collectionNumber
+
 // internal_id per Pokémon Zone card: reprints share the same game card, so they share the same internal_id
 const internalIds = new Map<string, number>()
 for (const card of pzById.values()) {
-  const prints = card.expansionCollectionNumbers.map((n) => `${expansionFromPz(n.expansionId)}-${n.collectionNumber}`)
+  const prints = card.expansionCollectionNumbers.map((n) => `${expansionFromPz(n.expansionId)}-${collectionNumberOf(n.expansionId, n.collectionNumber)}`)
   const ids = new Set(prints.map((cardId) => existingIds.get(cardId)).filter((id) => id !== undefined))
   if (ids.size > 1) {
     throw new Error(`${card.cardId} matches several internal ids: ${[...ids]}`)
@@ -183,7 +202,8 @@ const missingImages: { card_id: string; url: string }[] = []
 const skippedExpansions = new Set<string>()
 
 for (const pzCard of pzById.values()) {
-  for (const { expansionId: pzExpansionId, collectionNumber } of pzCard.expansionCollectionNumbers) {
+  for (const { expansionId: pzExpansionId, collectionNumber: pzCollectionNumber } of pzCard.expansionCollectionNumbers) {
+    const collectionNumber = collectionNumberOf(pzExpansionId, pzCollectionNumber)
     const expansionId = expansionFromPz(pzExpansionId)
     const expansion = allExpansions.find((e) => e.id === expansionId)
     if (!expansion) {
@@ -258,7 +278,7 @@ for (const pzCard of pzById.values()) {
 }
 
 if (skippedExpansions.size > 0) {
-  console.warn(`Skipped expansions missing from CardsDB: ${[...skippedExpansions].join(', ')}`)
+  console.warn(`Skipped expansions missing from CardsDB (new set? add it first, see the add-set skill): ${[...skippedExpansions].join(', ')}`)
 }
 
 // Alternate versions: every print of the same Pokémon / trainer card (same attacks and effects)
@@ -300,6 +320,14 @@ if (removed.length > 0) {
 fs.writeFileSync(cardsPath, JSON.stringify(cards, null, 2))
 console.log(`Wrote ${cards.length} cards to ${cardsPath}`)
 
+// Mission rewards: cards of a regular expansion that are in none of its packs
+const missionOnly = cards
+  .filter((c) => !allExpansions.find((e) => e.id === c.expansion)?.promo)
+  .filter((c) => pzById.get(pzCardIds.get(c.card_id) as string)?.foundInPacks.length === 0)
+  .map((c) => c.card_id)
+fs.writeFileSync(missionOnlyPath, `${JSON.stringify(missionOnly)}\n`)
+console.log(`Mission-only cards: ${missionOnly.join(', ')}`)
+
 /* Images */
 
 async function downloadImage(url: string, dest: string) {
@@ -327,4 +355,28 @@ for (const images of chunk(missingImages, 10)) {
 }
 if (failedImages.length > 0) {
   console.warn(`Missing images: ${failedImages.join(', ')}`)
+}
+
+/* Set logos */
+
+for (const expansion of allExpansions) {
+  const dest = path.join(logosDir, `${expansion.id}.webp`)
+  const pzExpansion = gameData.expansions.find((e) => expansionFromPz(e.expansionId) === expansion.id)
+  if (fs.existsSync(dest) || !pzExpansion) {
+    continue
+  }
+  try {
+    const response = await fetch(pzExpansion.logoAssetUrl)
+    if (!response.ok) {
+      throw new Error(`${response.status} ${response.statusText}`)
+    }
+    const image = Buffer.from(await response.arrayBuffer())
+    await sharp(image)
+      .resize(logoWidth, logoHeight, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
+      .webp()
+      .toFile(dest)
+    console.log(`Downloaded logo for ${expansion.id}`)
+  } catch (error) {
+    console.warn(`Failed to download logo for ${expansion.id} (${pzExpansion.logoAssetUrl}): ${error instanceof Error ? error.message : error}`)
+  }
 }
