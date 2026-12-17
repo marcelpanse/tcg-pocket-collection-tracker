@@ -129,16 +129,25 @@ function toPlainText(html: string | null): string {
   if (!html) {
     return ''
   }
-  return html
+  let text = html
     .replace(/<span class="energy-text energy-text--type-(\w+)"><\/span>/g, (_match, type: string) => `[${symbolMapping[type.toLowerCase()] ?? '?'}]`)
     .replace(/<br\s*\/?>/g, ' ')
-    .replace(/<[^>]+>/g, '')
-    .replaceAll('&amp;', '&')
-    .replaceAll('&quot;', '"')
-    .replaceAll('&#39;', "'")
-    .replaceAll('’', "'")
-    .replace(/\s+/g, ' ')
-    .trim()
+  // Repeat until stable, so removing a tag can't leave a new one behind (e.g. "<<b>i>")
+  let previous: string
+  do {
+    previous = text
+    text = text.replace(/<[^>]*>?/g, '')
+  } while (text !== previous)
+  return (
+    text
+      .replaceAll('&quot;', '"')
+      .replaceAll('&#39;', "'")
+      // Last, so "&amp;quot;" becomes "&quot;" and not '"'
+      .replaceAll('&amp;', '&')
+      .replaceAll('’', "'")
+      .replace(/\s+/g, ' ')
+      .trim()
+  )
 }
 
 function packOf(card: PzCard, expansion: Expansion, pzPackNames: Map<string, string>, expansionPackIds: string[]): string {
