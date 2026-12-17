@@ -1,0 +1,1616 @@
+[
+  {
+    "expansionId": "C2",
+    "name": "C2 Special Mission 1: Collect 5 Legend of the Silver Ocean cards",
+    "requiredCards": [
+      {
+        "options": [
+          "C2-1",
+          "C2-2",
+          "C2-3",
+          "C2-4",
+          "C2-5",
+          "C2-6",
+          "C2-7",
+          "C2-8",
+          "C2-9",
+          "C2-10",
+          "C2-11",
+          "C2-12",
+          "C2-13",
+          "C2-14",
+          "C2-15",
+          "C2-16",
+          "C2-17",
+          "C2-18",
+          "C2-19",
+          "C2-20",
+          "C2-21",
+          "C2-22",
+          "C2-23",
+          "C2-24",
+          "C2-25",
+          "C2-26",
+          "C2-27",
+          "C2-28",
+          "C2-29",
+          "C2-30",
+          "C2-31",
+          "C2-32",
+          "C2-33",
+          "C2-34",
+          "C2-35",
+          "C2-36",
+          "C2-37",
+          "C2-38",
+          "C2-39",
+          "C2-40",
+          "C2-41",
+          "C2-42",
+          "C2-43",
+          "C2-44",
+          "C2-45",
+          "C2-46",
+          "C2-47",
+          "C2-48",
+          "C2-49",
+          "C2-50",
+          "C2-51",
+          "C2-52",
+          "C2-53",
+          "C2-54",
+          "C2-55",
+          "C2-56",
+          "C2-57",
+          "C2-58",
+          "C2-59",
+          "C2-60",
+          "C2-61",
+          "C2-62",
+          "C2-63",
+          "C2-64",
+          "C2-65",
+          "C2-66",
+          "C2-67",
+          "C2-68",
+          "C2-69",
+          "C2-70",
+          "C2-71",
+          "C2-72",
+          "C2-73",
+          "C2-74",
+          "C2-75",
+          "C2-76",
+          "C2-77",
+          "C2-78",
+          "C2-79",
+          "C2-80",
+          "C2-81",
+          "C2-82",
+          "C2-83",
+          "C2-84",
+          "C2-85",
+          "C2-86",
+          "C2-87",
+          "C2-88",
+          "C2-89",
+          "C2-90",
+          "C2-91",
+          "C2-92",
+          "C2-93",
+          "C2-94",
+          "C2-95",
+          "C2-96",
+          "C2-97",
+          "C2-98",
+          "C2-100",
+          "C2-101",
+          "C2-102",
+          "C2-103",
+          "C2-104",
+          "C2-105",
+          "C2-106",
+          "C2-107",
+          "C2-108",
+          "C2-109",
+          "C2-110",
+          "C2-111",
+          "C2-112",
+          "C2-113",
+          "C2-114",
+          "C2-115",
+          "C2-117",
+          "C2-118",
+          "C2-119",
+          "C2-120",
+          "C2-121",
+          "C2-122",
+          "C2-123",
+          "C2-124",
+          "C2-125",
+          "C2-126",
+          "C2-127",
+          "C2-128",
+          "C2-129",
+          "C2-130",
+          "C2-131",
+          "C2-132"
+        ],
+        "amount": 5
+      }
+    ],
+    "reward": "Wonder Hourglass ×12<br />Shop Ticket ×2",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "An Adventure Awaits",
+    "requiredCards": [
+      {
+        "options": [
+          "C2-1",
+          "C2-2",
+          "C2-3",
+          "C2-4",
+          "C2-5",
+          "C2-6",
+          "C2-7",
+          "C2-8",
+          "C2-9",
+          "C2-10",
+          "C2-11",
+          "C2-12",
+          "C2-13",
+          "C2-14",
+          "C2-15",
+          "C2-16",
+          "C2-17",
+          "C2-18",
+          "C2-19",
+          "C2-20",
+          "C2-21",
+          "C2-22",
+          "C2-23",
+          "C2-24",
+          "C2-25",
+          "C2-26",
+          "C2-27",
+          "C2-28",
+          "C2-29",
+          "C2-30",
+          "C2-31",
+          "C2-32",
+          "C2-33",
+          "C2-34",
+          "C2-35",
+          "C2-36",
+          "C2-37",
+          "C2-38",
+          "C2-39",
+          "C2-40",
+          "C2-41",
+          "C2-42",
+          "C2-43",
+          "C2-44",
+          "C2-45",
+          "C2-46",
+          "C2-47",
+          "C2-48",
+          "C2-49",
+          "C2-50",
+          "C2-51",
+          "C2-52",
+          "C2-53",
+          "C2-54",
+          "C2-55",
+          "C2-56",
+          "C2-57",
+          "C2-58",
+          "C2-59",
+          "C2-60",
+          "C2-61",
+          "C2-62",
+          "C2-63",
+          "C2-64",
+          "C2-65",
+          "C2-66",
+          "C2-67",
+          "C2-68",
+          "C2-69",
+          "C2-70",
+          "C2-71",
+          "C2-72",
+          "C2-73",
+          "C2-74",
+          "C2-75",
+          "C2-76",
+          "C2-77",
+          "C2-78",
+          "C2-79",
+          "C2-80",
+          "C2-81",
+          "C2-82",
+          "C2-83",
+          "C2-84",
+          "C2-85",
+          "C2-86",
+          "C2-87",
+          "C2-88",
+          "C2-89",
+          "C2-90",
+          "C2-91",
+          "C2-92",
+          "C2-93",
+          "C2-94",
+          "C2-95",
+          "C2-96",
+          "C2-97",
+          "C2-98",
+          "C2-100",
+          "C2-101",
+          "C2-102",
+          "C2-103",
+          "C2-104",
+          "C2-105",
+          "C2-106",
+          "C2-107",
+          "C2-108",
+          "C2-109",
+          "C2-110",
+          "C2-111",
+          "C2-112",
+          "C2-113",
+          "C2-114",
+          "C2-115",
+          "C2-117",
+          "C2-118",
+          "C2-119",
+          "C2-120",
+          "C2-121",
+          "C2-122",
+          "C2-123",
+          "C2-124",
+          "C2-125",
+          "C2-126",
+          "C2-127",
+          "C2-128",
+          "C2-129",
+          "C2-130",
+          "C2-131",
+          "C2-132"
+        ],
+        "amount": 5
+      }
+    ],
+    "reward": "Wonder Hourglass ×12<br />Shop Ticket ×2",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "C2 Special Mission 2: The Beach of Beginnings",
+    "requiredCards": [
+      {
+        "options": ["C2-3", "C2-89", "C2-6", "C2-7", "C2-29", "C2-30", "C2-50", "C2-58", "C2-115"],
+        "amount": 7
+      }
+    ],
+    "reward": "Wonder Hourglass ×12<br />Shop Ticket ×2",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "C2 Special Mission 3: Hop On Lapras and Set Off!",
+    "requiredCards": [
+      {
+        "options": ["C2-22"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-87", "C2-108"],
+        "amount": 1
+      }
+    ],
+    "reward": "Wonder Hourglass ×12<br />Shop Ticket ×2",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "Vibrant Beach",
+    "requiredCards": [
+      {
+        "options": [
+          "C2-1",
+          "C2-2",
+          "C2-3",
+          "C2-4",
+          "C2-5",
+          "C2-6",
+          "C2-7",
+          "C2-8",
+          "C2-9",
+          "C2-10",
+          "C2-11",
+          "C2-12",
+          "C2-13",
+          "C2-14",
+          "C2-15",
+          "C2-16",
+          "C2-17",
+          "C2-18",
+          "C2-19",
+          "C2-20",
+          "C2-21",
+          "C2-22",
+          "C2-23",
+          "C2-24",
+          "C2-25",
+          "C2-26",
+          "C2-27",
+          "C2-28",
+          "C2-29",
+          "C2-30",
+          "C2-31",
+          "C2-32",
+          "C2-33",
+          "C2-34",
+          "C2-35",
+          "C2-36",
+          "C2-37",
+          "C2-38",
+          "C2-39",
+          "C2-40",
+          "C2-41",
+          "C2-42",
+          "C2-43",
+          "C2-44",
+          "C2-45",
+          "C2-46",
+          "C2-47",
+          "C2-48",
+          "C2-49",
+          "C2-50",
+          "C2-51",
+          "C2-52",
+          "C2-53",
+          "C2-54",
+          "C2-55",
+          "C2-56",
+          "C2-57",
+          "C2-58",
+          "C2-59",
+          "C2-60",
+          "C2-61",
+          "C2-62",
+          "C2-63",
+          "C2-64",
+          "C2-65",
+          "C2-66",
+          "C2-67",
+          "C2-68",
+          "C2-69",
+          "C2-70",
+          "C2-71",
+          "C2-72",
+          "C2-73",
+          "C2-74",
+          "C2-75",
+          "C2-76",
+          "C2-77",
+          "C2-78",
+          "C2-79",
+          "C2-80",
+          "C2-81",
+          "C2-82",
+          "C2-83",
+          "C2-84",
+          "C2-85",
+          "C2-86",
+          "C2-87",
+          "C2-88",
+          "C2-89",
+          "C2-90",
+          "C2-91",
+          "C2-92",
+          "C2-93",
+          "C2-94",
+          "C2-95",
+          "C2-96",
+          "C2-97",
+          "C2-98",
+          "C2-100",
+          "C2-101",
+          "C2-102",
+          "C2-103",
+          "C2-104",
+          "C2-105",
+          "C2-106",
+          "C2-107",
+          "C2-108",
+          "C2-109",
+          "C2-110",
+          "C2-111",
+          "C2-112",
+          "C2-113",
+          "C2-114",
+          "C2-115",
+          "C2-117",
+          "C2-118",
+          "C2-119",
+          "C2-120",
+          "C2-121",
+          "C2-122",
+          "C2-123",
+          "C2-124",
+          "C2-125",
+          "C2-126",
+          "C2-127",
+          "C2-128",
+          "C2-129",
+          "C2-130",
+          "C2-131",
+          "C2-132"
+        ],
+        "amount": 5
+      },
+      {
+        "options": ["C2-3", "C2-89", "C2-6", "C2-7", "C2-29", "C2-30", "C2-50", "C2-58", "C2-115"],
+        "amount": 7
+      },
+      {
+        "options": ["C2-22"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-87", "C2-108"],
+        "amount": 1
+      }
+    ],
+    "reward": "Vibrant Beach (cover)",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "Collect 2 Liepard cards",
+    "requiredCards": [
+      {
+        "options": ["C2-96"],
+        "amount": 2
+      }
+    ],
+    "reward": "Liepard (profile icon)",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "Collect 2 Bellossom cards",
+    "requiredCards": [
+      {
+        "options": ["C2-89"],
+        "amount": 2
+      }
+    ],
+    "reward": "Bellossom (profile icon)",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "Collect 2 Dragapult cards",
+    "requiredCards": [
+      {
+        "options": ["C2-97"],
+        "amount": 2
+      }
+    ],
+    "reward": "Dragapult (profile icon)",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "Collect 2 Piplup ex cards",
+    "requiredCards": [
+      {
+        "options": ["C2-111"],
+        "amount": 2
+      }
+    ],
+    "reward": "Piplup Ver. 2 (profile icon)",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "Collect 2 Galarian Perrserker ex cards",
+    "requiredCards": [
+      {
+        "options": ["C2-104"],
+        "amount": 2
+      }
+    ],
+    "reward": "Perrserker (profile icon)",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "Collect 2 Canari cards",
+    "requiredCards": [
+      {
+        "options": ["C2-106"],
+        "amount": 2
+      }
+    ],
+    "reward": "Canari (profile icon)",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "Collect 3 Mega Delphox ex cards",
+    "requiredCards": [
+      {
+        "options": ["C2-14", "C2-100", "C2-109"],
+        "amount": 3
+      }
+    ],
+    "reward": "Mega Delphox (profile icon)",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "Collect 3 Mega Starmie ex cards",
+    "requiredCards": [
+      {
+        "options": ["C2-21", "C2-101", "C2-110"],
+        "amount": 3
+      }
+    ],
+    "reward": "Mega Starmie (profile icon)",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "Collect 3 Wailmer cards",
+    "requiredCards": [
+      {
+        "options": ["C2-23", "C2-122"],
+        "amount": 3
+      }
+    ],
+    "reward": "Wailmer (profile icon)",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "Collect 3 Lanturn cards",
+    "requiredCards": [
+      {
+        "options": ["C2-32"],
+        "amount": 3
+      }
+    ],
+    "reward": "Lanturn (profile icon)",
+    "secret": false
+  },
+  {
+    "expansionId": "C2",
+    "name": "C2 Special Mission 4: The Overgrown Jungle",
+    "requiredCards": [
+      {
+        "options": ["C2-4"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-15"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-80"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-81", "C2-98"],
+        "amount": 1
+      }
+    ],
+    "reward": "Wonder Hourglass ×12<br />Shop Ticket ×2",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "C2 Special Mission 5: The Ruins Beyond the Forest",
+    "requiredCards": [
+      {
+        "options": ["C2-41"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-42"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-44"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-82"],
+        "amount": 1
+      }
+    ],
+    "reward": "Wonder Hourglass ×12<br />Shop Ticket ×2",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "Island’s Hidden Ruins",
+    "requiredCards": [
+      {
+        "options": [
+          "C2-1",
+          "C2-2",
+          "C2-3",
+          "C2-4",
+          "C2-5",
+          "C2-6",
+          "C2-7",
+          "C2-8",
+          "C2-9",
+          "C2-10",
+          "C2-11",
+          "C2-12",
+          "C2-13",
+          "C2-14",
+          "C2-15",
+          "C2-16",
+          "C2-17",
+          "C2-18",
+          "C2-19",
+          "C2-20",
+          "C2-21",
+          "C2-22",
+          "C2-23",
+          "C2-24",
+          "C2-25",
+          "C2-26",
+          "C2-27",
+          "C2-28",
+          "C2-29",
+          "C2-30",
+          "C2-31",
+          "C2-32",
+          "C2-33",
+          "C2-34",
+          "C2-35",
+          "C2-36",
+          "C2-37",
+          "C2-38",
+          "C2-39",
+          "C2-40",
+          "C2-41",
+          "C2-42",
+          "C2-43",
+          "C2-44",
+          "C2-45",
+          "C2-46",
+          "C2-47",
+          "C2-48",
+          "C2-49",
+          "C2-50",
+          "C2-51",
+          "C2-52",
+          "C2-53",
+          "C2-54",
+          "C2-55",
+          "C2-56",
+          "C2-57",
+          "C2-58",
+          "C2-59",
+          "C2-60",
+          "C2-61",
+          "C2-62",
+          "C2-63",
+          "C2-64",
+          "C2-65",
+          "C2-66",
+          "C2-67",
+          "C2-68",
+          "C2-69",
+          "C2-70",
+          "C2-71",
+          "C2-72",
+          "C2-73",
+          "C2-74",
+          "C2-75",
+          "C2-76",
+          "C2-77",
+          "C2-78",
+          "C2-79",
+          "C2-80",
+          "C2-81",
+          "C2-82",
+          "C2-83",
+          "C2-84",
+          "C2-85",
+          "C2-86",
+          "C2-87",
+          "C2-88",
+          "C2-89",
+          "C2-90",
+          "C2-91",
+          "C2-92",
+          "C2-93",
+          "C2-94",
+          "C2-95",
+          "C2-96",
+          "C2-97",
+          "C2-98",
+          "C2-100",
+          "C2-101",
+          "C2-102",
+          "C2-103",
+          "C2-104",
+          "C2-105",
+          "C2-106",
+          "C2-107",
+          "C2-108",
+          "C2-109",
+          "C2-110",
+          "C2-111",
+          "C2-112",
+          "C2-113",
+          "C2-114",
+          "C2-115",
+          "C2-117",
+          "C2-118",
+          "C2-119",
+          "C2-120",
+          "C2-121",
+          "C2-122",
+          "C2-123",
+          "C2-124",
+          "C2-125",
+          "C2-126",
+          "C2-127",
+          "C2-128",
+          "C2-129",
+          "C2-130",
+          "C2-131",
+          "C2-132"
+        ],
+        "amount": 5
+      },
+      {
+        "options": ["C2-3", "C2-89", "C2-6", "C2-7", "C2-29", "C2-30", "C2-50", "C2-58", "C2-115"],
+        "amount": 7
+      },
+      {
+        "options": ["C2-4"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-15"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-22"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-41"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-42"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-44"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-80"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-81", "C2-98"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-82"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-87", "C2-108"],
+        "amount": 1
+      }
+    ],
+    "reward": "Island’s Hidden Ruins (cover)",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "C2 Special Mission 6: Pokémon Crossing the Harsh Seas",
+    "requiredCards": [
+      {
+        "options": ["C2-20"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-26"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-34"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-35"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-37"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-45"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-60"],
+        "amount": 2
+      },
+      {
+        "options": ["C2-61"],
+        "amount": 2
+      },
+      {
+        "options": ["C2-67"],
+        "amount": 1
+      }
+    ],
+    "reward": "Wonder Hourglass ×12<br />Shop Ticket ×2",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "C2 Special Mission 7: Shadows Lurking in the Shipwreck",
+    "requiredCards": [
+      {
+        "options": ["C2-33", "C2-46", "C2-49", "C2-97"],
+        "amount": 10
+      }
+    ],
+    "reward": "Wonder Hourglass ×12<br />Shop Ticket ×2",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "Storm’s Aftermath",
+    "requiredCards": [
+      {
+        "options": [
+          "C2-1",
+          "C2-2",
+          "C2-3",
+          "C2-4",
+          "C2-5",
+          "C2-6",
+          "C2-7",
+          "C2-8",
+          "C2-9",
+          "C2-10",
+          "C2-11",
+          "C2-12",
+          "C2-13",
+          "C2-14",
+          "C2-15",
+          "C2-16",
+          "C2-17",
+          "C2-18",
+          "C2-19",
+          "C2-20",
+          "C2-21",
+          "C2-22",
+          "C2-23",
+          "C2-24",
+          "C2-25",
+          "C2-26",
+          "C2-27",
+          "C2-28",
+          "C2-29",
+          "C2-30",
+          "C2-31",
+          "C2-32",
+          "C2-33",
+          "C2-34",
+          "C2-35",
+          "C2-36",
+          "C2-37",
+          "C2-38",
+          "C2-39",
+          "C2-40",
+          "C2-41",
+          "C2-42",
+          "C2-43",
+          "C2-44",
+          "C2-45",
+          "C2-46",
+          "C2-47",
+          "C2-48",
+          "C2-49",
+          "C2-50",
+          "C2-51",
+          "C2-52",
+          "C2-53",
+          "C2-54",
+          "C2-55",
+          "C2-56",
+          "C2-57",
+          "C2-58",
+          "C2-59",
+          "C2-60",
+          "C2-61",
+          "C2-62",
+          "C2-63",
+          "C2-64",
+          "C2-65",
+          "C2-66",
+          "C2-67",
+          "C2-68",
+          "C2-69",
+          "C2-70",
+          "C2-71",
+          "C2-72",
+          "C2-73",
+          "C2-74",
+          "C2-75",
+          "C2-76",
+          "C2-77",
+          "C2-78",
+          "C2-79",
+          "C2-80",
+          "C2-81",
+          "C2-82",
+          "C2-83",
+          "C2-84",
+          "C2-85",
+          "C2-86",
+          "C2-87",
+          "C2-88",
+          "C2-89",
+          "C2-90",
+          "C2-91",
+          "C2-92",
+          "C2-93",
+          "C2-94",
+          "C2-95",
+          "C2-96",
+          "C2-97",
+          "C2-98",
+          "C2-100",
+          "C2-101",
+          "C2-102",
+          "C2-103",
+          "C2-104",
+          "C2-105",
+          "C2-106",
+          "C2-107",
+          "C2-108",
+          "C2-109",
+          "C2-110",
+          "C2-111",
+          "C2-112",
+          "C2-113",
+          "C2-114",
+          "C2-115",
+          "C2-117",
+          "C2-118",
+          "C2-119",
+          "C2-120",
+          "C2-121",
+          "C2-122",
+          "C2-123",
+          "C2-124",
+          "C2-125",
+          "C2-126",
+          "C2-127",
+          "C2-128",
+          "C2-129",
+          "C2-130",
+          "C2-131",
+          "C2-132"
+        ],
+        "amount": 5
+      },
+      {
+        "options": ["C2-3", "C2-89", "C2-6", "C2-7", "C2-29", "C2-30", "C2-50", "C2-58", "C2-115"],
+        "amount": 7
+      },
+      {
+        "options": ["C2-4"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-15"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-20"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-22"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-26"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-33", "C2-46", "C2-49", "C2-97"],
+        "amount": 10
+      },
+      {
+        "options": ["C2-34"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-35"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-37"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-41"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-42"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-44"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-45"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-60"],
+        "amount": 2
+      },
+      {
+        "options": ["C2-61"],
+        "amount": 2
+      },
+      {
+        "options": ["C2-67"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-80"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-81", "C2-98"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-82"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-87", "C2-108"],
+        "amount": 1
+      }
+    ],
+    "reward": "Storm’s Aftermath (cover)",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "C2 Special Mission 8: The Silent, Sunken Temple",
+    "requiredCards": [
+      {
+        "options": ["C2-9", "C2-31", "C2-68"],
+        "amount": 9
+      },
+      {
+        "options": ["C2-17"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-18"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-19"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-32"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-57"],
+        "amount": 1
+      }
+    ],
+    "reward": "Wonder Hourglass ×12<br />Shop Ticket ×2",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "C2 Special Mission 9: Deep-Sea Diving",
+    "requiredCards": [
+      {
+        "options": ["C2-26"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-57"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-92"],
+        "amount": 1
+      }
+    ],
+    "reward": "Wonder Hourglass ×12<br />Shop Ticket ×2",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "C2 Special Mission 10: Silver Feathers Shining in the Sea 1",
+    "requiredCards": [
+      {
+        "options": ["C2-83"],
+        "amount": 5
+      }
+    ],
+    "reward": "Silver Feather ×1",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "Silver Feathers Shining in the Sea 2",
+    "requiredCards": [
+      {
+        "options": ["C2-83"],
+        "amount": 10
+      }
+    ],
+    "reward": "Silver Feather ×1",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "Seabed Where Legends Dwell",
+    "requiredCards": [
+      {
+        "options": [
+          "C2-1",
+          "C2-2",
+          "C2-3",
+          "C2-4",
+          "C2-5",
+          "C2-6",
+          "C2-7",
+          "C2-8",
+          "C2-9",
+          "C2-10",
+          "C2-11",
+          "C2-12",
+          "C2-13",
+          "C2-14",
+          "C2-15",
+          "C2-16",
+          "C2-17",
+          "C2-18",
+          "C2-19",
+          "C2-20",
+          "C2-21",
+          "C2-22",
+          "C2-23",
+          "C2-24",
+          "C2-25",
+          "C2-26",
+          "C2-27",
+          "C2-28",
+          "C2-29",
+          "C2-30",
+          "C2-31",
+          "C2-32",
+          "C2-33",
+          "C2-34",
+          "C2-35",
+          "C2-36",
+          "C2-37",
+          "C2-38",
+          "C2-39",
+          "C2-40",
+          "C2-41",
+          "C2-42",
+          "C2-43",
+          "C2-44",
+          "C2-45",
+          "C2-46",
+          "C2-47",
+          "C2-48",
+          "C2-49",
+          "C2-50",
+          "C2-51",
+          "C2-52",
+          "C2-53",
+          "C2-54",
+          "C2-55",
+          "C2-56",
+          "C2-57",
+          "C2-58",
+          "C2-59",
+          "C2-60",
+          "C2-61",
+          "C2-62",
+          "C2-63",
+          "C2-64",
+          "C2-65",
+          "C2-66",
+          "C2-67",
+          "C2-68",
+          "C2-69",
+          "C2-70",
+          "C2-71",
+          "C2-72",
+          "C2-73",
+          "C2-74",
+          "C2-75",
+          "C2-76",
+          "C2-77",
+          "C2-78",
+          "C2-79",
+          "C2-80",
+          "C2-81",
+          "C2-82",
+          "C2-83",
+          "C2-84",
+          "C2-85",
+          "C2-86",
+          "C2-87",
+          "C2-88",
+          "C2-89",
+          "C2-90",
+          "C2-91",
+          "C2-92",
+          "C2-93",
+          "C2-94",
+          "C2-95",
+          "C2-96",
+          "C2-97",
+          "C2-98",
+          "C2-100",
+          "C2-101",
+          "C2-102",
+          "C2-103",
+          "C2-104",
+          "C2-105",
+          "C2-106",
+          "C2-107",
+          "C2-108",
+          "C2-109",
+          "C2-110",
+          "C2-111",
+          "C2-112",
+          "C2-113",
+          "C2-114",
+          "C2-115",
+          "C2-117",
+          "C2-118",
+          "C2-119",
+          "C2-120",
+          "C2-121",
+          "C2-122",
+          "C2-123",
+          "C2-124",
+          "C2-125",
+          "C2-126",
+          "C2-127",
+          "C2-128",
+          "C2-129",
+          "C2-130",
+          "C2-131",
+          "C2-132"
+        ],
+        "amount": 5
+      },
+      {
+        "options": ["C2-3", "C2-89", "C2-6", "C2-7", "C2-29", "C2-30", "C2-50", "C2-58", "C2-115"],
+        "amount": 7
+      },
+      {
+        "options": ["C2-4"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-9", "C2-31", "C2-68"],
+        "amount": 9
+      },
+      {
+        "options": ["C2-15"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-17"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-18"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-19"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-20"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-22"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-26"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-26"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-32"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-33", "C2-46", "C2-49", "C2-97"],
+        "amount": 10
+      },
+      {
+        "options": ["C2-34"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-35"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-37"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-41"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-42"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-44"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-45"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-57"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-57"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-60"],
+        "amount": 2
+      },
+      {
+        "options": ["C2-61"],
+        "amount": 2
+      },
+      {
+        "options": ["C2-67"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-80"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-81", "C2-98"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-82"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-83"],
+        "amount": 5
+      },
+      {
+        "options": ["C2-87", "C2-108"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-92"],
+        "amount": 1
+      }
+    ],
+    "reward": "Seabed Where Legends Dwell (cover)<br />Lugia ex ×1",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "Dazzling Flames",
+    "requiredCards": [
+      {
+        "options": ["C2-90"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-91"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-109"],
+        "amount": 1
+      }
+    ],
+    "reward": "Twinkling Night Sky (backdrop)",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "Legend of the Silver Ocean Museum 1",
+    "requiredCards": [
+      {
+        "options": ["C2-89"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-90"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-91"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-92"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-93"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-94"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-95"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-96"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-97"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-98"],
+        "amount": 1
+      }
+    ],
+    "reward": "Wonder Hourglass ×36<br />Pack Hourglass ×12<br />Shop Ticket ×10",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "Legend of the Silver Ocean Museum 2",
+    "requiredCards": [
+      {
+        "options": ["C2-109"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-110"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-111"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-112"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-113"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-114"],
+        "amount": 1
+      }
+    ],
+    "reward": "Wonder Hourglass ×36<br />Pack Hourglass ×12<br />Shop Ticket ×10",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "Piplup’s Big Adventure",
+    "requiredCards": [
+      {
+        "options": ["C2-23"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-25"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-32"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-49"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-50"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-82"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-102"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-111"],
+        "amount": 1
+      }
+    ],
+    "reward": "Piplup (emblem)",
+    "secret": true
+  },
+  {
+    "expansionId": "C2",
+    "name": "Mega Starmie’s Fierce Assault!",
+    "requiredCards": [
+      {
+        "options": ["C2-20"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-21"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-101"],
+        "amount": 1
+      },
+      {
+        "options": ["C2-110"],
+        "amount": 1
+      }
+    ],
+    "reward": "Mega Starmie (emblem)",
+    "secret": true
+  }
+]

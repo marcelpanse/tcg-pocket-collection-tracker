@@ -78,7 +78,8 @@ function normalizeRewardLabel(raw: string): string {
       if (i % 2 === 1) {
         return seg.toLowerCase()
       }
-      return seg.replace(/\b\w/g, (m) => m.toUpperCase())
+      // Only after whitespace, so "Team Rocket’s" doesn't become "Team Rocket’S"; "ex" stays lowercase like card names
+      return seg.replace(/(^|\s)(\w)/g, (_m, space: string, letter: string) => space + letter.toUpperCase()).replace(/\bEx\b/g, 'ex')
     })
     .join('')
 }
@@ -172,7 +173,13 @@ function parseMissionsFromListing($: CheerioAPI): MissionOnPage[] {
     while ($node.length && !$node.hasClass('themed-collection-detail__category_header')) {
       $node.find('.theme-collection-mission-card').each((_i, el) => {
         const $card = $(el)
-        const name = $card.find('.theme-collection-mission-card__title').first().text().trim()
+        // Special missions have a two-line title ("C2 Special Mission 1\nCollect 5 … cards"): join the lines
+        const name = $card
+          .find('.theme-collection-mission-card__title')
+          .first()
+          .text()
+          .trim()
+          .replace(/\s*\n\s*/g, ': ')
         // Big-pool missions ("+N Cards") carry data-mission-id so the API can
         // expand them. Small/fixed missions don't — we fall back to reading the
         // visible figures. Every duplicate frame carries the same mission-id;
