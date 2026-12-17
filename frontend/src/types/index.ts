@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js'
 export type User = Session
 
 export const expansionIds = [
+  'C2',
   'C1',
   'B4b',
   'B4a',
