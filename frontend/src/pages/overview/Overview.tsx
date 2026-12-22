@@ -18,6 +18,9 @@ import { GradientCard } from '@/pages/overview/components/GradientCard.tsx'
 import { useCollection } from '@/services/collection/useCollection'
 import type { Card, CollectionRow, Expansion, Rarity } from '@/types'
 
+const numberOptions = ['uncollected', 1, 2, 3, 4, 5] as const
+type NumberOption = (typeof numberOptions)[number]
+
 function getUniqueCount(cards: Card[]) {
   return new Set(cards.map((c) => c.internal_id)).size
 }
@@ -45,7 +48,7 @@ function Overview() {
     return total
   }
 
-  const [filters, setFilters] = useState<{ rarity: Rarity[]; number: number; deckbuildingMode: boolean }>(() => {
+  const [filters, setFilters] = useState<{ rarity: Rarity[]; number: NumberOption; deckbuildingMode: boolean }>(() => {
     const savedFilters = localStorage.getItem('overview-filters')
     return savedFilters ? JSON.parse(savedFilters) : { rarity: [], number: 1, deckbuildingMode: false }
   })
@@ -62,8 +65,18 @@ function Overview() {
   useEffect(() => localStorage.setItem('overview-filters', JSON.stringify(filters)), [filters])
 
   const availableCards = getFilteredCards(filters, ownedCards)
-  const collectedCards = ownedCards && getFilteredCards({ ...filters, minNumber: filters.number }, ownedCards)
-  const wantedCards = ownedCards && getFilteredCards({ ...filters, maxNumber: filters.number - 1 }, ownedCards)
+  // The dropdown yields strings (also persisted that way in localStorage), so normalize to a number here.
+  const wantedNumber = filters.number === 'uncollected' ? 'uncollected' : Number(filters.number)
+  const isCollected = (card: Card) => {
+    if (wantedNumber !== 'uncollected') {
+      return (card.amount_owned ?? 0) >= wantedNumber
+    }
+    // Cards marked as collected count even with 0 copies left, e.g. after trading away the only copy.
+    const ids = filters.deckbuildingMode ? card.alternate_versions : [card.internal_id]
+    return (card.amount_owned ?? 0) > 0 || ids.some((id) => ownedCards.get(id)?.collected)
+  }
+  const collectedCards = availableCards.filter(isCollected)
+  const wantedCards = availableCards.filter((card) => !isCollected(card))
 
   const getHighestProbabilityPack = () => {
     let newHighestProbabilityPack: { packName: string; percentage: number; fill: string; expansion: Expansion } | undefined
@@ -111,8 +124,9 @@ function Overview() {
           />
           <DropdownFilter
             label={t('f-number.numberCards', { ns: 'filters' })}
-            options={[1, 2, 3, 4, 5] as const}
+            options={numberOptions}
             value={filters.number}
+            show={(x) => (x === 'uncollected' ? t('f-number.uncollected', { ns: 'filters' }) : x)}
             onChange={(number) => setFilters((prev) => ({ ...prev, number }))}
           />
           <div className="grow" />
@@ -133,7 +147,11 @@ function Overview() {
               strokeWidth={24}
             />
             <h2 className="mt-6 text-balance text-center text-sm sm:text-md md:text-md">
-              {filters.number === 1 ? t('numberOfCopies-single') : t('numberOfCopies-plural', { numberFilter: filters.number })}
+              {wantedNumber === 'uncollected'
+                ? t('numberOfCopies-collected')
+                : wantedNumber === 1
+                  ? t('numberOfCopies-single')
+                  : t('numberOfCopies-plural', { numberFilter: wantedNumber })}
             </h2>
           </div>
           <GradientCard
