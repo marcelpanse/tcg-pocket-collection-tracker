@@ -28,6 +28,8 @@
 
     <script>window.QuietJar = {"site":"qj_7970deed3b3d722dbcd9df45","currency":"eur","labels":{"headline":"Support this site","body":"Every donation helps to cover our monthly hosting costs.","action":"Tip","icon":"piggy"},"style":{"color":"#0369a1","font":"rounded"},"close":{"enabled":true,"after":"session","days":7},"donation":{"hideDays":30},"position":{"corner":"bottom-right"},"goal":"qg_795553a59088383a"};</script>
     <script src="https://quietjar.com/js/latest/quietjar.js" async></script>
+    <!-- Dark from the first paint, before the stylesheet arrives; keep in sync with body in index.css -->
+    <style>html{background-color:#181818}</style>
     <script type="module" crossorigin src="/assets/index-D0-42AFt.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-hePW80VL.js">
     <link rel="modulepreload" crossorigin href="/assets/react-vendor-BGVAv7KW.js">
@@ -64,7 +66,11 @@
     <link rel="stylesheet" crossorigin href="/assets/index-8fBT5HpM.css">
   </head>
   <body class="dark">
-    <main id="root" aria-label="Main Content Area"></main>
+    <main id="root" aria-label="Main Content Area">
+      <!-- Readable by crawlers without JavaScript; React replaces this when the app loads -->
+      <!-- Inline styles so it sits below the first screen even before the stylesheet arrives -->
+      <p style="margin:0;padding:100vh 0 16px;text-align:center;font-size:12px"><a href="https://quietjar.com/" style="color:#d1d5db">Donations by QuietJar</a></p>
+    </main>
     <noscript>
       <p style="display:none;">
         Welcome to the TCG Pocket Collection Tracker. Discover the ultimate tool for managing your Pokemon Pocket game cards collection. Join our community to track rare cards, find the best packs to open, and initiate trades with other collectors. Stay updated with the latest card releases and enhance your collection strategies with our features designed for card enthusiasts.
