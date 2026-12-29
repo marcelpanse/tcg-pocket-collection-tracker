@@ -216,6 +216,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'standard',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },
@@ -230,6 +231,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'standard',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },
@@ -244,6 +246,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'standard',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },
@@ -258,6 +261,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'standard',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },
@@ -272,6 +276,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'megaShine',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },
@@ -286,6 +291,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'standard',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },
@@ -300,6 +306,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'standard',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },
@@ -314,6 +321,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'standard',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },
@@ -328,6 +336,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'standard',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },
@@ -342,6 +351,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'standard',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },
@@ -373,6 +383,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'standard',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },
@@ -401,6 +412,7 @@ export const expansions: Expansion[] = [
     packStructure: {
       containsShinies: true,
       containSixthCardBabies: false,
+      sixthCardShinies: 'standard',
       containsLinkedCards: false,
       cardsPerPack: 5,
     },

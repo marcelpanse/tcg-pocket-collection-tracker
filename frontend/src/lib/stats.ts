@@ -151,13 +151,19 @@ const rarePackByCrownRare: Partial<Record<string, string>> = {
   'B1-331': 'megablazikenpack',
 }
 
-const probabilityPerRarityBaby: Record<Rarity, number> = createRarityProbability({
-  '◊◊◊': 87.1,
-  '☆': 12.9,
-})
+const sixthCardProbabilities = {
+  baby: createRarityProbability({ '◊◊◊': 87.1, '☆': 12.9 }),
+  standard: createRarityProbability({ '✵': 68.18, '✵✵': 31.82 }),
+  // the ☆☆☆ is the shiny Mew
+  megaShine: createRarityProbability({ '✵': 68.18, '✵✵': 25.42, '☆☆☆': 6.4 }),
+}
+
+const shinyMewId = 'B2b-86'
 
 /** Cards that are only in the bonus sixth slot, never in the first five or in a rare pack. */
-const isSixthCardOnly = (card: Card, structure: PackStructure) => structure.containSixthCardBabies && card.baby && card.rarity !== 'Crown Rare'
+const isSixthCardOnly = (card: Card, structure: PackStructure) =>
+  (structure.containSixthCardBabies && card.baby && card.rarity !== 'Crown Rare') ||
+  (structure.sixthCardShinies !== undefined && (card.rarity === '✵' || card.rarity === '✵✵' || card.card_id === shinyMewId))
 
 const canBeInRarePack = (card: Card, structure: PackStructure, packName: string) =>
   abilityByRarityToBeInRarePack[card.rarity] === 1 && !isSixthCardOnly(card, structure) && (rarePackByCrownRare[card.card_id] ?? packName) === packName
@@ -176,14 +182,15 @@ function getPositionProbability(structure: PackStructure, position: number): Rec
   }
 
   // 5-card standard pack
+  const shiniesInRegularSlots = structure.containsShinies && !structure.sixthCardShinies
   if (position <= 3) {
     return standardPackProbabilities.positions1to3
   }
   if (position === 4) {
-    return structure.containsShinies ? standardPackProbabilities.position4Shiny : standardPackProbabilities.position4
+    return shiniesInRegularSlots ? standardPackProbabilities.position4Shiny : standardPackProbabilities.position4
   }
   if (position === 5) {
-    return structure.containsShinies ? standardPackProbabilities.position5Shiny : standardPackProbabilities.position5
+    return shiniesInRegularSlots ? standardPackProbabilities.position5Shiny : standardPackProbabilities.position5
   }
 
   throw new Error('Invalid within pack pull position')
@@ -243,7 +250,7 @@ const pullRateForCardSubset = (missingCards: Card[], cardsInPack: Card[], struct
 
   const totalProbabilityPerPosition = Array(structure.cardsPerPack).fill(0)
   let rareProbability1_5 = 0
-  let babyProbability = 0
+  let sixthCardProbability = 0
   for (const card of missingCardsFromPack) {
     const rarityList = [card.rarity]
     // Skip cards that cannot be picked
@@ -253,19 +260,19 @@ const pullRateForCardSubset = (missingCards: Card[], cardsInPack: Card[], struct
 
     const chanceToGetThisCardPerPosition = Array(structure.cardsPerPack).fill(0)
     let chanceToGetThisCardRare1_5 = 0
-    let chanceToGetThisCardBaby = 0
+    let chanceToGetThisCardSixth = 0
 
     for (const rarity of rarityList) {
       if (isSixthCardOnly(card, structure)) {
-        // if the card is a baby (but not Crown Rare), we only consider 6-card packs
+        // the card can only be the bonus card of a 6-card pack
         const nrOfcardsOfThisRarity = cardsInPack.filter((c) => c.rarity === rarity && isSixthCardOnly(c, structure)).length
 
-        chanceToGetThisCardBaby += probabilityPerRarityBaby[rarity] / 100 / nrOfcardsOfThisRarity
+        chanceToGetThisCardSixth += sixthCardProbabilities[structure.sixthCardShinies ?? 'baby'][rarity] / 100 / nrOfcardsOfThisRarity
       } else if (card.foil) {
         const nrOfcardsOfThisRarity = cardsInPack.filter((c) => c.rarity === rarity && c.foil).length
         chanceToGetThisCardPerPosition[2] = foilProbability[rarity] / 100 / nrOfcardsOfThisRarity
       } else {
-        // Crown Rare babies and non-baby cards use normal probability distributions
+        // every other card uses the normal probability distributions
         const nrOfcardsOfThisRarity = cardsInPack.filter((c) => c.rarity === rarity && !isSixthCardOnly(c, structure) && !c.foil).length
 
         // Calculate probability for each position
@@ -286,31 +293,28 @@ const pullRateForCardSubset = (missingCards: Card[], cardsInPack: Card[], struct
       totalProbabilityPerPosition[i] += chanceToGetThisCardPerPosition[i]
     }
     rareProbability1_5 += chanceToGetThisCardRare1_5
-    babyProbability += chanceToGetThisCardBaby
+    sixthCardProbability += chanceToGetThisCardSixth
   }
 
   // Calculate chance across all positions
   const chanceToGetInStandardPack = totalProbabilityPerPosition.reduce((acc, posProb) => acc * (1 - posProb), 1)
 
-  // 1- and 4-card packs: no special packs (rare/baby)
+  // 1- and 4-card packs: no special packs (rare/6-card)
   if (structure.cardsPerPack !== 5) {
     return 1 - chanceToGetInStandardPack
   }
 
-  // 5-card packs: existing logic with rare/baby packs
-  let chanceToGetNewCard = 0
-  let chanceToGetNewCardInRarePack = 0
-  let changeToGetNewCardIn6CardPack = 0
-
-  if (structure.containSixthCardBabies) {
-    chanceToGetNewCard = 0.9162 * (1 - chanceToGetInStandardPack)
-    chanceToGetNewCardInRarePack = 0.0005 * (1 - (1 - rareProbability1_5) ** 5)
-    changeToGetNewCardIn6CardPack = 0.0833 * (1 - chanceToGetInStandardPack * (1 - babyProbability))
-  } else {
-    chanceToGetNewCard = 0.9995 * (1 - chanceToGetInStandardPack)
-    chanceToGetNewCardInRarePack = 0.0005 * (1 - (1 - rareProbability1_5) ** 5)
-  }
+  const rarePackChance = 0.0005
+  const sixCardPackChance = structure.containSixthCardBabies ? 0.0833 : structure.sixthCardShinies ? 0.05238 : 0
+  // Mega Shine's themed rare pack always holds the same five cards: all ✵✵ of the expansion
+  const themedRarePackChance = structure.sixthCardShinies === 'megaShine' ? 0.00005 : 0
+  const regularPackChance = 1 - rarePackChance - sixCardPackChance - themedRarePackChance
 
   // disjoint union of probabilities
-  return chanceToGetNewCard + chanceToGetNewCardInRarePack + changeToGetNewCardIn6CardPack
+  return (
+    regularPackChance * (1 - chanceToGetInStandardPack) +
+    sixCardPackChance * (1 - chanceToGetInStandardPack * (1 - sixthCardProbability)) +
+    rarePackChance * (1 - (1 - rareProbability1_5) ** 5) +
+    (missingCardsFromPack.some((c) => c.rarity === '✵✵') ? themedRarePackChance : 0)
+  )
 }
