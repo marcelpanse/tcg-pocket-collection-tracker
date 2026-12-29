@@ -132,10 +132,35 @@ const abilityByRarityToBeInRarePack: Record<Rarity, number> = createRarityProbab
   'Crown Rare': 1,
 })
 
+/**
+ * In these expansions a rare pack only contains the Crown Rare that belongs to the opened booster, even though regular packs share all
+ * of them. Crown Rares not listed here (single-booster expansions and C1) can be in every rare pack of their expansion.
+ */
+const rarePackByCrownRare: Partial<Record<string, string>> = {
+  'A1-284': 'charizardpack',
+  'A1-285': 'pikachupack',
+  'A1-286': 'mewtwopack',
+  'A2-206': 'palkiapack',
+  'A2-207': 'dialgapack',
+  'A3-238': 'lunalapack',
+  'A3-239': 'solgaleopack',
+  'A4-240': 'ho-ohpack',
+  'A4-241': 'lugiapack',
+  'B1-329': 'megaaltariapack',
+  'B1-330': 'megagyaradospack',
+  'B1-331': 'megablazikenpack',
+}
+
 const probabilityPerRarityBaby: Record<Rarity, number> = createRarityProbability({
   '◊◊◊': 87.1,
   '☆': 12.9,
 })
+
+/** Cards that are only in the bonus sixth slot, never in the first five or in a rare pack. */
+const isSixthCardOnly = (card: Card, structure: PackStructure) => structure.containSixthCardBabies && card.baby && card.rarity !== 'Crown Rare'
+
+const canBeInRarePack = (card: Card, structure: PackStructure, packName: string) =>
+  abilityByRarityToBeInRarePack[card.rarity] === 1 && !isSixthCardOnly(card, structure) && (rarePackByCrownRare[card.card_id] ?? packName) === packName
 
 function getPositionProbability(structure: PackStructure, position: number): Record<Rarity, number> {
   // 1-card special pack
@@ -172,6 +197,7 @@ export function pullRate(wantedCards: Card[], expansion: Expansion, pack: Pack, 
     wantedCards.filter((c) => c.expansion === expansion.id),
     cardsInPack(expansion.id, pack.name),
     expansion.packStructure,
+    pack.name,
     deckbuildingMode,
   )
 }
@@ -180,8 +206,8 @@ export const pullRateForSpecificCard = (expansion: Expansion, packName: string, 
   if (!expansion.packStructure) {
     throw new Error(`${expansion.id}: can't calculate probability without 'packStructure' field`)
   }
-  const validatedPackName = packName === 'everypack' ? expansion?.packs[0].name : packName
-  return pullRateForCardSubset([card], cardsInPack(expansion.id, validatedPackName), expansion.packStructure, false) * 100
+  const validatedPackName = packName === 'everypack' ? (rarePackByCrownRare[card.card_id] ?? expansion.packs[0].name) : packName
+  return pullRateForCardSubset([card], cardsInPack(expansion.id, validatedPackName), expansion.packStructure, validatedPackName, false) * 100
 }
 
 export const pullRateForSpecificMission = (mission: Mission, missionGridRows: MissionDetailProps[][]) => {
@@ -202,13 +228,13 @@ export const pullRateForSpecificMission = (mission: Mission, missionGridRows: Mi
   ]
   return (
     expansion?.packs.map(
-      (pack) => [pack.name, pullRateForCardSubset(missingCards, cardsInPack(expansion.id, pack.name), packStructure, false) * 100] as const,
+      (pack) => [pack.name, pullRateForCardSubset(missingCards, cardsInPack(expansion.id, pack.name), packStructure, pack.name, false) * 100] as const,
     ) || []
   )
 }
 
-const pullRateForCardSubset = (missingCards: Card[], cardsInPack: Card[], structure: PackStructure, deckbuildingMode: boolean) => {
-  const cardsInRarePack = cardsInPack.filter((c) => abilityByRarityToBeInRarePack[c.rarity] === 1)
+const pullRateForCardSubset = (missingCards: Card[], cardsInPack: Card[], structure: PackStructure, packName: string, deckbuildingMode: boolean) => {
+  const cardsInRarePack = cardsInPack.filter((c) => canBeInRarePack(c, structure, packName))
 
   const missingIds = new Set(missingCards.map((c) => c.internal_id))
   const missingCardsFromPack = cardsInPack.filter(
@@ -230,9 +256,9 @@ const pullRateForCardSubset = (missingCards: Card[], cardsInPack: Card[], struct
     let chanceToGetThisCardBaby = 0
 
     for (const rarity of rarityList) {
-      if (card.baby && rarity !== 'Crown Rare' && structure.containSixthCardBabies) {
+      if (isSixthCardOnly(card, structure)) {
         // if the card is a baby (but not Crown Rare), we only consider 6-card packs
-        const nrOfcardsOfThisRarity = cardsInPack.filter((c) => c.rarity === rarity && c.baby).length
+        const nrOfcardsOfThisRarity = cardsInPack.filter((c) => c.rarity === rarity && isSixthCardOnly(c, structure)).length
 
         chanceToGetThisCardBaby += probabilityPerRarityBaby[rarity] / 100 / nrOfcardsOfThisRarity
       } else if (card.foil) {
@@ -240,9 +266,7 @@ const pullRateForCardSubset = (missingCards: Card[], cardsInPack: Card[], struct
         chanceToGetThisCardPerPosition[2] = foilProbability[rarity] / 100 / nrOfcardsOfThisRarity
       } else {
         // Crown Rare babies and non-baby cards use normal probability distributions
-        const nrOfcardsOfThisRarity = cardsInPack.filter(
-          (c) => c.rarity === rarity && (rarity === 'Crown Rare' || !(c.baby && structure.containSixthCardBabies)) && !c.foil,
-        ).length
+        const nrOfcardsOfThisRarity = cardsInPack.filter((c) => c.rarity === rarity && !isSixthCardOnly(c, structure) && !c.foil).length
 
         // Calculate probability for each position
         for (let position = 1; position <= structure.cardsPerPack; position++) {
@@ -251,8 +275,8 @@ const pullRateForCardSubset = (missingCards: Card[], cardsInPack: Card[], struct
         }
 
         // Rare pack probability (only for 5-card packs)
-        if (structure.cardsPerPack === 5) {
-          chanceToGetThisCardRare1_5 += abilityByRarityToBeInRarePack[rarity] / cardsInRarePack.length
+        if (structure.cardsPerPack === 5 && canBeInRarePack(card, structure, packName)) {
+          chanceToGetThisCardRare1_5 += 1 / cardsInRarePack.length
         }
       }
     }
