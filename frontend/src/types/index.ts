@@ -128,6 +128,8 @@ export interface TradePartners {
 export interface PackStructure {
   containsShinies: boolean
   containSixthCardBabies: boolean
+  /** Since B1, shinies only come as the bonus sixth card. Leave out when they are in the 4th and 5th slots. */
+  sixthCardShinies?: 'standard' | 'megaShine'
   containsLinkedCards: boolean
   cardsPerPack: 1 | 4 | 5
 }

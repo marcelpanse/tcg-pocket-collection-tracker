@@ -34,6 +34,7 @@ possible babies, the next free `internalId` and free pack colors. From that, der
 | Pack colors | from the script's free colors, one per pack, spread out |
 | `containsShinies` | the set has `S` / `SSR` rarities |
 | `containSixthCardBabies` | the script's "possible babies" are a hint; confirm with the user if unsure |
+| `sixthCardShinies` | `'standard'` for 5-card sets with shinies (since B1 they only come as a bonus sixth card); otherwise leave it out |
 | `containsLinkedCards` | `false` unless the user says otherwise (deluxe packs) |
 | `cardsPerPack` | 5 for regular packs |
 | `tradeable` / `openable` | `true` unless the user says otherwise |
@@ -63,12 +64,13 @@ Add the expansion entry after the last regular set, before the promo sets commen
   packStructure: {
     containsShinies: <true|false>,
     containSixthCardBabies: <true|false>,
+    sixthCardShinies: 'standard', // leave out if the set has no sixth-card shinies
     containsLinkedCards: <true|false>,
     cardsPerPack: 5,
   },
 },
 ```
-All four `packStructure` fields are required by the `PackStructure` type.
+All `packStructure` fields except `sixthCardShinies` are required by the `PackStructure` type.
 
 ## Step 5 — Locale files (all 6 locales)
 
